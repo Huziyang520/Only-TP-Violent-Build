@@ -15,8 +15,8 @@ public final class FabricConfig {
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         ENABLED = builder.define("enabled", true);
-        WHITELIST = builder.defineList("command_whitelist", Constants.DEFAULT_WHITELIST, o -> o instanceof String);
-        EXEMPT = builder.defineListAllowEmpty("exempt_players", List.<String>of(), o -> o instanceof String);
+        WHITELIST = builder.defineList("command_whitelist", Constants.DEFAULT_WHITELIST, () -> "", o -> o instanceof String);
+        EXEMPT = builder.defineListAllowEmpty("exempt_players", List.<String>of(), () -> "", o -> o instanceof String);
         SPEC = builder.build();
     }
 
