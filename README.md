@@ -1,46 +1,25 @@
 # 🚫 Only TP Violent Build
 
-[CN] Only TP 模组的进一步轻量化版本：强制服务端 OP 玩家只能使用 TP 类指令，游戏模式切换同样受限，其余指令一律拦截。
-[EN] A further lightweight variant of Only TP: OP players on the server may only run TP-class commands; gamemode switching is restricted too, every other command is blocked.
+[EN] A lightweight variant of Only TP: OP players on the server may only run TP-class commands; gamemode switching is restricted too, every other command is blocked.
+[CN] Only TP 的轻量化版本：服务端 OP 玩家只能使用 TP 类指令，游戏模式切换同样受限，其余指令一律拦截。
 
-⚠️ 本模组与 Only TP 功能重叠（同样拦截非 TP 指令），不建议玩家同时安装；两者可同时加载，但效果会叠加。
-[EN] Overlaps with Only TP — both can load, but the restriction is applied twice; installing one of them is recommended.
+[EN] Overlaps with Only TP — installing one of them is recommended. Both can load together, but the restriction is applied twice.
+[CN] 与 Only TP 功能重叠，建议只装其一；两者可同时加载，但限制会叠加。
 
-## 版本 / Versions
+## Configuration
 
-| 加载器 | Minecraft |
-|---|---|
-| Fabric（需 Fabric API） | 26.3 |
-| NeoForge | 26.3 |
+[EN] Open the mod list and click the config button; no need to enter a world. Changes apply to the local server only — a remote server keeps its own settings.
+[CN] 在模组列表点击配置按钮即可设置，无需进入世界。设置只作用于本机服务端，不会修改远程服务端的配置。
 
-## 配置文件 / Configuration
+- NeoForge: built-in configuration screen.
+- Fabric: configuration screen requires Forge Config API Port (optional dependency); without it the mod runs with default settings.
 
-首次启动时在 `config/otpvb.json` 生成默认配置，改动后由模组自动热重载（无需重启）：
-
-```json
-{
-  "enabled": true,
-  "command_whitelist": [ "tp", "tpa", "tpaccept", "home", "spawn" ],
-  "exempt_players": [ "player1", "player2" ],
-  "show_notification": true
-}
-```
-
-| 配置项 | 说明 |
-|---|---|
-| `enabled` | 设为 `false` 可完全禁用本模组（默认 `true`）。 |
-| `command_whitelist` | 允许 OP 玩家使用的指令根名列表，可省略 `minecraft:` 前缀。 |
-| `exempt_players` | 名单内的玩家名豁免所有限制。 |
-| `show_notification` | 进服提示开关（默认 `true`）。 |
-
-The same keys apply in English: `enabled` toggles the mod, `command_whitelist` lists allowed command roots (`minecraft:` prefix optional), `exempt_players` exempts players by name, `show_notification` toggles the join message.
-
-## 反馈 / Issues
+## Feedback
 
 - GitHub Issues: https://github.com/Huziyang520/Only-TP-Violent-Build/issues
-- 备用反馈站: https://issue.mengcai.online/
+- Backup feedback site: https://issue.mengcai.online/
 - CurseForge: https://www.curseforge.com/minecraft/mc-mods/only-tp-violent-build
 
-## 许可 / License
+## License
 
 MIT © Huziyang520

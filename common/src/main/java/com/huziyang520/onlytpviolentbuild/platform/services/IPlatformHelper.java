@@ -10,6 +10,4 @@ public interface IPlatformHelper {
     boolean isExempt(ServerPlayer player);
 
     List<String> getCommandWhitelist();
-
-    boolean isNotificationEnabled();
 }

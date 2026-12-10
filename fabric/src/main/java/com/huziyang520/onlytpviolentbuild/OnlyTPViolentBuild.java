@@ -1,11 +1,14 @@
 package com.huziyang520.onlytpviolentbuild;
 
-import com.huziyang520.onlytpviolentbuild.platform.Services;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 
 public final class OnlyTPViolentBuild implements ModInitializer {
     @Override
     public void onInitialize() {
-        Constants.LOG.info("Only TP Violent Build initialized (enabled={})", Services.PLATFORM.isModEnabled());
+        if (FabricLoader.getInstance().isModLoaded("forgeconfigapiport")) {
+            FabricConfig.init();
+        }
+        Constants.LOG.info("Only TP Violent Build initialized");
     }
 }

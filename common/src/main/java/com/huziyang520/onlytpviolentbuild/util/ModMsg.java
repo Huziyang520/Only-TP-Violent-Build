@@ -16,28 +16,14 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Single entry point for chat messages sent from the server side.
- *
- * <p><b>Why a fallback is needed</b>: this mod runs on the server, and {@link Component#translatable(String)}
- * is resolved on the <i>receiving</i> side. A client without this mod has no language file, so the raw
- * key would be printed in chat. {@link Component#translatableWithFallback(String, String)} plus a
- * fallback taken from the bundled language file of the player's own client language avoids that.
- *
- * <p><b>Why colour is not in the language file</b>: legacy {@code §} codes are ignored by third-party
- * UI text renderers, so a "red" warning would silently turn white. The style is applied here instead.
- */
 public final class ModMsg {
     private static final String FALLBACK_LANG = "en_us";
-    /** Last resort when even the bundled language file cannot be read. */
     private static final String HARD_FALLBACK = "That command is forbidden!";
-
     private static final Map<String, Map<String, String>> CACHE = new HashMap<>();
 
     private ModMsg() {
     }
 
-    /** Red chat warning: resolved by the receiver's own language, with a same-language fallback. */
     public static MutableComponent blocked(ServerPlayer player) {
         String key = Constants.MOD_ID + ".command_blocked";
         return Component.translatableWithFallback(key, fallback(player, key)).withStyle(ChatFormatting.RED);
@@ -69,7 +55,6 @@ public final class ModMsg {
         }
     }
 
-    /** Read the language file by exact path; directory enumeration is unreliable on NeoForge. */
     private static Map<String, String> load(String lang) {
         String path = "/assets/" + Constants.MOD_ID + "/lang/" + lang + ".json";
         try (InputStream in = ModMsg.class.getResourceAsStream(path)) {
@@ -91,7 +76,6 @@ public final class ModMsg {
         }
     }
 
-    /** Fallback strings go to chat verbatim, so strip legacy {@code §} codes. */
     private static String stripLegacyColor(String value) {
         if (value.indexOf('\u00A7') < 0) {
             return value;

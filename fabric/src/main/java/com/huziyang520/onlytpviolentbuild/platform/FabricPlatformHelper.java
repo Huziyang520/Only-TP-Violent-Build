@@ -1,6 +1,7 @@
 package com.huziyang520.onlytpviolentbuild.platform;
 
-import com.huziyang520.onlytpviolentbuild.ModConfig;
+import com.huziyang520.onlytpviolentbuild.Constants;
+import com.huziyang520.onlytpviolentbuild.FabricConfig;
 import com.huziyang520.onlytpviolentbuild.platform.services.IPlatformHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,29 +9,20 @@ import net.minecraft.server.level.ServerPlayer;
 import java.util.List;
 
 public final class FabricPlatformHelper implements IPlatformHelper {
-    private final ModConfig config;
-
-    public FabricPlatformHelper() {
-        this.config = new ModConfig(FabricLoader.getInstance().getConfigDir());
-    }
+    private static final boolean HAS_CONFIG = FabricLoader.getInstance().isModLoaded("forgeconfigapiport");
 
     @Override
     public boolean isModEnabled() {
-        return config.isModEnabled();
+        return !HAS_CONFIG || FabricConfig.isEnabled();
     }
 
     @Override
     public boolean isExempt(ServerPlayer player) {
-        return config.isExempt(player.getName().getString());
+        return HAS_CONFIG && FabricConfig.exempt().contains(player.getName().getString());
     }
 
     @Override
     public List<String> getCommandWhitelist() {
-        return config.getCommandWhitelist();
-    }
-
-    @Override
-    public boolean isNotificationEnabled() {
-        return config.isNotificationEnabled();
+        return HAS_CONFIG ? FabricConfig.whitelist() : Constants.DEFAULT_WHITELIST;
     }
 }

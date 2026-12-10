@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
-public final class ModConfig {
+public final class ForgeConfig {
     private static final String FILE = "otpvb.json";
     private static final Gson GSON = new Gson();
     private static final Gson PRETTY = new GsonBuilder().setPrettyPrinting().create();
@@ -28,10 +28,9 @@ public final class ModConfig {
     private final AtomicReference<List<String>> whitelist =
             new AtomicReference<>(new ArrayList<>(Constants.DEFAULT_WHITELIST));
     private final AtomicReference<List<String>> exempt = new AtomicReference<>(new ArrayList<>());
-    private final AtomicReference<Boolean> showNotification = new AtomicReference<>(true);
     private final Path configPath;
 
-    public ModConfig(Path configDir) {
+    public ForgeConfig(Path configDir) {
         this.configPath = configDir.resolve(FILE);
         create();
         load();
@@ -48,10 +47,6 @@ public final class ModConfig {
 
     public List<String> getCommandWhitelist() {
         return new ArrayList<>(whitelist.get());
-    }
-
-    public boolean isNotificationEnabled() {
-        return showNotification.get();
     }
 
     private void create() {
@@ -76,7 +71,6 @@ public final class ModConfig {
         }
         root.add("command_whitelist", whitelist);
         root.add("exempt_players", new JsonArray());
-        root.addProperty("show_notification", true);
         return root;
     }
 
@@ -107,7 +101,6 @@ public final class ModConfig {
         enabled.set(bool(root, "enabled", true));
         whitelist.set(strings(root, "command_whitelist", Constants.DEFAULT_WHITELIST));
         exempt.set(strings(root, "exempt_players", List.of()));
-        showNotification.set(bool(root, "show_notification", true));
     }
 
     private void reset() {
@@ -119,7 +112,6 @@ public final class ModConfig {
         enabled.set(true);
         whitelist.set(new ArrayList<>(Constants.DEFAULT_WHITELIST));
         exempt.set(new ArrayList<>());
-        showNotification.set(true);
     }
 
     private boolean bool(JsonObject root, String key, boolean fallback) {

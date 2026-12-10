@@ -1,4 +1,7 @@
 {
   "onlytpviolentbuild.command_blocked": "Dieser Befehl ist verboten!",
-  "onlytpviolentbuild.notification": "Only TP Violent Build: Only TP/AuthCmd zusammen mit AvalonBase (UI-Unterstützung) bietet vollständigere Funktionen. Dieses Mod wird durch Bearbeiten der Konfigurationsdatei eingerichtet, und diese Benachrichtigung kann in der Konfigurationsdatei deaktiviert werden."
+  "onlytpviolentbuild.configuration.title": "Only TP Violent Build – Einstellungen",
+  "onlytpviolentbuild.configuration.enabled": "Mod aktivieren",
+  "onlytpviolentbuild.configuration.command_whitelist": "Erlaubte Befehle",
+  "onlytpviolentbuild.configuration.exempt_players": "Ausgenommene Spieler"
 }

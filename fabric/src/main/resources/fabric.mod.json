@@ -20,7 +20,7 @@
       "com.huziyang520.onlytpviolentbuild.OnlyTPViolentBuild"
     ],
     "client": [
-      "com.huziyang520.onlytpviolentbuild.client.OnlyTPViolentBuildClient"
+      "com.huziyang520.onlytpviolentbuild.client.FabricConfigClient"
     ]
   },
   "mixins": [
@@ -31,5 +31,8 @@
     "fabric-api": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=${java_version}"
+  },
+  "suggests": {
+    "forgeconfigapiport": "*"
   }
 }

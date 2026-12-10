@@ -1,4 +1,7 @@
 {
   "onlytpviolentbuild.command_blocked": "该命令已被禁止！",
-  "onlytpviolentbuild.notification": "Only TP Violent Build：Only TP/AuthCmd加上AvalonBase（UI支持），可提供更完整的功能。本模组需要修改配置文件进行配置，该提示可在配置文件中关闭。"
+  "onlytpviolentbuild.configuration.title": "Only TP 暴力版设置",
+  "onlytpviolentbuild.configuration.enabled": "启用模组",
+  "onlytpviolentbuild.configuration.command_whitelist": "允许的指令",
+  "onlytpviolentbuild.configuration.exempt_players": "豁免玩家"
 }

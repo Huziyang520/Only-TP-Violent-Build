@@ -1,10 +1,8 @@
-# gradle
 build/
 .gradle/
 !gradle/wrapper/gradle-wrapper.jar
 libs/
 
-# idea
 out/
 classes/
 *.ipr
@@ -13,7 +11,6 @@ classes/
 .idea/*
 !.idea/scopes
 
-# eclipse
 bin/
 *.launch
 .settings/
@@ -22,10 +19,8 @@ bin/
 .project
 .eclipse/
 
-# vscode
 .vscode/
 
-# other
 run/
 runs/
 hs_err_*.log

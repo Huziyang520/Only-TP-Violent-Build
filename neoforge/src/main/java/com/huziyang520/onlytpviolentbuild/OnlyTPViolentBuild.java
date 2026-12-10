@@ -1,18 +1,19 @@
 package com.huziyang520.onlytpviolentbuild;
 
-import com.huziyang520.onlytpviolentbuild.client.OnlyTPViolentBuildClient;
-import com.huziyang520.onlytpviolentbuild.platform.Services;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 @Mod(Constants.MOD_ID)
 public final class OnlyTPViolentBuild {
-    public OnlyTPViolentBuild(IEventBus bus, Dist dist) {
-        Constants.LOG.info("Only TP Violent Build initialized (enabled={})", Services.PLATFORM.isModEnabled());
+    public OnlyTPViolentBuild(IEventBus bus, ModContainer container, Dist dist) {
+        NeoConfig.init(container);
+        Constants.LOG.info("Only TP Violent Build initialized");
         if (dist.isClient()) {
-            NeoForge.EVENT_BUS.register(OnlyTPViolentBuildClient.class);
+            container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         }
     }
 }
